@@ -1,0 +1,44 @@
+name: Grow the profile garden
+
+# Rebuilds the 3D contribution city and refreshes the numbers in id-dashboard.svg.
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day at 01:17 UTC, 03:17 in Kigali
+  workflow_dispatch: # adds the "Run workflow" button
+
+permissions:
+  contents: write # needed to commit the refreshed images
+
+concurrency:
+  group: profile-garden
+  cancel-in-progress: false
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the contribution city
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/garden-city.json
+
+      - name: Refresh the dashboard numbers
+        continue-on-error: true # keeps the last real snapshot if GitHub is unreachable
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 scripts/update_dashboard.py
+
+      - name: Save the changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib id-dashboard.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh the profile garden"
+          git push

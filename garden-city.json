@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "profile-garden.svg",
+  "backgroundColor": "#10251D",
+  "foregroundColor": "#F5F0E6",
+  "strongColor": "#E9C46A",
+  "weakColor": "#9CAF88",
+  "radarColor": "#69B7AD",
+  "growingAnimation": true,
+  "contribColors": ["#24463a", "#4f8573", "#69B7AD", "#9CAF88", "#E9C46A"]
+}
