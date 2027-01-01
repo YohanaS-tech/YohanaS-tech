@@ -24,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Refresh public project city
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_future_city.py
       - name: Refresh contribution orbit daily or manually
         if: github.event_name != 'schedule' || github.event.schedule == '17 1 * * *'
