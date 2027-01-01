@@ -26,7 +26,10 @@ def lines(s,n=21):
     if line: rows.append(line)
     return rows if len(rows)<=2 else [rows[0],rows[1][:n-1]+"…"]
 def req(url):
-    request=urllib.request.Request(url,headers={"Accept":"application/vnd.github+json","User-Agent":"Yohana-Future-City","X-GitHub-Api-Version":"2022-11-28"})
+    headers={"Accept":"application/vnd.github+json","User-Agent":"Yohana-Future-City","X-GitHub-Api-Version":"2022-11-28"}
+    token=os.environ.get("GITHUB_TOKEN")
+    if token: headers["Authorization"]="Bearer " + token
+    request=urllib.request.Request(url,headers=headers)
     with urllib.request.urlopen(request,timeout=25) as result: return json.load(result)
 def fetch_public():
     # No account-wide token: the public endpoint cannot read private repositories.
