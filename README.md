@@ -2,11 +2,6 @@
   <img src="future-city/hero.svg" width="100%" alt="Hi, I'm Yohana Seyoum Shiferaw, software engineering student at African Leadership University in Kigali.">
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/yohana-shiferaw"><b>LinkedIn</b></a> ·
-  <a href="https://github.com/YohanaS-tech?tab=repositories"><b>Repositories</b></a>
-</p>
-
 ## My project city
 
 <p align="center"><img src="future-city/projects.svg" width="100%" alt="Animated public project city. Repository links are listed below."></p>
@@ -21,7 +16,7 @@
 
 ## City control panel
 
-<p align="center"><img src="future-city/activity.svg" width="100%" alt="Real public project count, star count and latest public repository push date."></p>
+<p align="center"><img src="future-city/city-pass.svg" width="100%" alt="Future City portfolio pass with my portrait, public repository count, total contributions, active days, joined date and real GitHub activity calendar."></p>
 
 ### Contribution orbit
 
@@ -33,7 +28,9 @@
 
 ## Connect
 
-<p align="center"><a href="https://www.linkedin.com/in/yohana-shiferaw"><img src="future-city/linkedin.svg" width="100%" alt="Connect with me on LinkedIn."></a></p>
+<p align="center"><img src="future-city/connect.svg" width="100%" alt="Let's build something together. Yohana's standing cartoon character."></p>
 
-<p align="center"><a href="https://www.linkedin.com/in/yohana-shiferaw">LinkedIn</a> · <a href="https://github.com/YohanaS-tech">GitHub</a></p>
-
+<p align="center">
+  <a href="https://www.linkedin.com/in/yohana-shiferaw"><img src="future-city/linkedin.svg" width="48%" alt="Visit my LinkedIn"></a>
+  <a href="https://github.com/YohanaS-tech"><img src="future-city/github.svg" width="48%" alt="Visit my GitHub"></a>
+</p>
