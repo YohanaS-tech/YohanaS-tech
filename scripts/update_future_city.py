@@ -1,6 +1,6 @@
 """Build a GitHub profile city from public repositories only. Standard library."""
 from __future__ import annotations
-import argparse, base64, datetime as dt, html, json, math, os, random, re
+import argparse, base64, datetime as dt, hashlib, html, json, math, os, random, re
 from pathlib import Path
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -133,16 +133,34 @@ def activity(repos):
     return "".join(out)
 def demo():
     return svg_start(1000,200,"Campaign Compass example","A fictional $300 request with an 8 percent return limit. Ad A rejected, B gets $180, C $120. Evaluator passes.")+'''
-<text x="32" y="36" font-size="22" fill="#e5f8ff" font-weight="700">CAMPAIGN COMPASS / EXAMPLE</text>
+<text x="32" y="36" font-size="22" fill="#e5f8ff" font-weight="700">CAMPAIGN COMPASS / EXAMPLE</text><text x="968" y="35" text-anchor="end" font-size="15" fill="#9cd9e4">AI orchestration · Budget planning &amp; verification</text>
 <rect x="30" y="59" width="175" height="97" rx="13" fill="#102d43" stroke="#6feee6"/><text x="117" y="92" text-anchor="middle" font-size="17" fill="#c4e4ed">Budget</text><text x="117" y="123" text-anchor="middle" font-size="29" font-weight="700" fill="#6feee6">$300</text><text x="117" y="143" text-anchor="middle" font-size="12" fill="#b1c5d2">Max returns 8%</text>
 <path d="M205 107 H249 M249 107 V71 H282 M249 107 H515 M249 107 V144 H748" stroke="#4de6e3" stroke-width="2" stroke-dasharray="7 5" fill="none"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="2s" repeatCount="indefinite"/></path>
 <rect x="282" y="56" width="199" height="100" rx="13" fill="#221c2b" stroke="#f28a8a"/><text x="381" y="85" font-size="16" text-anchor="middle" fill="#f2b8b8">Ad A · rejected</text><text x="381" y="123" font-size="28" text-anchor="middle" fill="#f28a8a" font-weight="700">20%</text><text x="381" y="143" font-size="12" text-anchor="middle" fill="#e1a5a5">return rate</text>
 <rect x="515" y="56" width="199" height="100" rx="13" fill="#0c2b39" stroke="#5ce8d8"/><text x="614" y="85" font-size="16" text-anchor="middle" fill="#d6fffa">Ad B · funded</text><text x="614" y="123" font-size="30" text-anchor="middle" fill="#5ce8d8" font-weight="700">$180</text><text x="614" y="143" font-size="12" text-anchor="middle" fill="#b4cbd3">within cap</text>
 <rect x="748" y="56" width="222" height="100" rx="13" fill="#132b3d" stroke="#edc67f"/><text x="859" y="85" font-size="16" text-anchor="middle" fill="#f8e0b7">Ad C · funded</text><text x="859" y="123" font-size="30" text-anchor="middle" fill="#edc67f" font-weight="700">$120</text><text x="859" y="143" font-size="12" text-anchor="middle" fill="#d1c5b0">remaining budget</text>
 <text x="30" y="181" fill="#8debc6" font-size="15" font-weight="600">Evaluator: PASS · 56 expected kept orders · fictional worked example</text></svg>'''
+def other_projects(repos):
+    # The featured Campaign Compass demo is already a clickable visual card.
+    return [r for r in repos if r["name"].lower()!="campaign-compass"]
+def card_name(repo):
+    return "project-"+hashlib.sha256(repo["name"].lower().encode()).hexdigest()[:16]+".svg"
+def project_card(repo):
+    color=PALETTE[int(hashlib.sha256(repo["name"].encode()).hexdigest()[:2],16)%len(PALETTE)]
+    out=[svg_start(320,90,repo["name"],"View this public GitHub repository."),
+         f'<rect x="12" y="12" width="5" height="66" rx="2" fill="{color}" class="orb"/>']
+    name=lines(repo["name"],26)
+    for i,line in enumerate(name):
+        out.append(txt(28,29+i*19,line,16,"#effaff",700))
+    out.append(txt(28,74,repo["language"],13,color,500))
+    out.append(txt(292,74,"VIEW",12,"#a8d4df",700,"end"))
+    out.append("</svg>")
+    return "".join(out)
 def readme_links(repos):
-    return "\n".join(f'- [{r["name"]}]({r["url"]}) · {escape_md(r["language"])}'+(" · fork" if r["fork"] else "") for r in repos) or "(No public projects yet.)"
-def escape_md(text):return re.sub(r"[^a-zA-Z0-9 .+_#-]","",text)[:26]
+    links=[]
+    for r in other_projects(repos):
+        links.append(f'<a href="{esc(r["url"])}"><img src="future-city/cards/{card_name(r)}" width="320" alt="{esc(r["name"])} · {esc(r["language"])}"></a>')
+    return '<p align="center">\n'+"\n".join(links)+'\n</p>' if links else ""
 def build(raw,root=ROOT):
     repos=safe_repos(raw); city=root/"future-city"
     src=(root/"README.md").read_text(encoding="utf-8")
@@ -153,14 +171,20 @@ def build(raw,root=ROOT):
     head,rest=profile.split(FSTART); _,tail=rest.split(FEND)
     feature=""
     if any(r["name"].lower()=="campaign-compass" for r in repos):
-        feature="\n### Featured project: Campaign Compass\n\nAn AI orchestration project that plans advertising budgets and verifies its decisions.\n\n<a href=\"https://github.com/YohanaS-tech/campaign-compass\"><img src=\"future-city/campaign-demo.svg\" width=\"100%\" alt=\"Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes.\"></a>\n"
+        feature="\n<a href=\"https://github.com/YohanaS-tech/campaign-compass\"><img src=\"future-city/campaign-demo.svg\" width=\"100%\" alt=\"Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes.\"></a>\n"
     profile=head+FSTART+feature+FEND+tail
     outputs={city/"hero.svg":hero((city/"portrait.png").read_bytes()),city/"projects.svg":projects(repos),city/"activity.svg":activity(repos),city/"campaign-demo.svg":demo(),root/"README.md":profile}
+    cards=city/"cards"
+    cards.mkdir(exist_ok=True)
+    outputs.update({cards/card_name(r):project_card(r) for r in other_projects(repos)})
     for path,body in outputs.items():
         if path.suffix==".svg":ET.fromstring(body)
     # Validate all data before any writes; HTTP/network errors preserve previous files.
     for path,body in outputs.items():
         if not path.exists() or path.read_text(encoding="utf-8")!=body: path.write_text(body,encoding="utf-8",newline="\n")
+    # Remove only generated project cards that are no longer public/featured.
+    for path in cards.glob("project-*.svg"):
+        if path not in outputs: path.unlink()
     print(f"Refreshed {len(repos)} public project repositories.")
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--fixture",type=Path);args=parser.parse_args()
