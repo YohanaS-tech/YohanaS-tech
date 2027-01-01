@@ -1,72 +1,49 @@
-<!--
-  Yohana's digital garden
-  Each section sits between its own START and END comment, so sections can be
-  added, moved or removed without touching the others.
-  Changed an SVG? Raise its ?v= number so browsers fetch the new one.
--->
-
-<!-- HERO:START -->
 <p align="center">
-  <a href="https://github.com/YohanaS-tech"><img src="./hero.svg?v=1" width="100%" alt="Hi, I'm Yohana. Yohana Seyoum Shiferaw, software engineering student, open to learning and collaboration. Illustrated portrait with a tabby cat and a laptop in a night garden."></a>
+  <img src="future-city/hero.svg" width="100%" alt="Hi, I'm Yohana Seyoum Shiferaw, software engineering student at African Leadership University in Kigali and Mastercard Foundation Scholar.">
 </p>
-<!-- HERO:END -->
 
-<!-- ABOUT:START -->
 <p align="center">
-  <a href="https://github.com/YohanaS-tech"><img src="./about-life.svg?v=1" width="100%" alt="About me: a software engineering student at African Leadership University in Kigali. Things I love: nature, cats, learning new things, coding and technology, psychology and people."></a>
+  <a href="https://www.linkedin.com/in/yohana-shiferaw"><b>LinkedIn</b></a> ·
+  <a href="https://github.com/YohanaS-tech?tab=repositories"><b>Repositories</b></a>
 </p>
-<!-- ABOUT:END -->
 
-<!-- STACK:START -->
-<p align="center">
-  <a href="https://github.com/YohanaS-tech"><img src="./stack.svg?v=1" width="100%" alt="My technical universe. In my projects and still growing: Python, JavaScript, Git, GitHub. Learning now: Linux. Exploring: artificial intelligence and machine learning."></a>
-</p>
-<!-- STACK:END -->
+## My project city
 
-<!-- IDENTITY:START -->
-<p align="center">
-  <a href="https://github.com/YohanaS-tech?tab=repositories"><img src="./id-dashboard.svg?v=1" width="100%" alt="Illustrated ID badge for Yohana Seyoum Shiferaw beside a dashboard of real GitHub numbers and a contribution calendar."></a>
-</p>
-<!-- IDENTITY:END -->
+Each named building represents a public project repository. The list refreshes automatically using real GitHub information.
 
-<!-- CITY:START -->
-<h3 align="center">🌿 Contribution City</h3>
-<p align="center">
-  <a href="https://github.com/YohanaS-tech"><img src="./profile-3d-contrib/profile-garden.svg?v=1" width="100%" alt="A 3D city built from the past year of GitHub contributions, with a language ring and an activity radar."></a>
-  <br>
-  <sub>Every tower is a day I contributed. Grown with <a href="https://github.com/yoshi389111/github-profile-3d-contrib">github-profile-3d-contrib</a>.</sub>
-</p>
-<!-- CITY:END -->
+<p align="center"><img src="future-city/projects.svg" width="100%" alt="Animated public project city. Repository links are listed below."></p>
 
-<!-- A Projects section can be planted here later, between PROJECTS:START and PROJECTS:END. -->
+<!-- CITY_PROJECTS:START -->
+- [campaign-compass](https://github.com/YohanaS-tech/campaign-compass) · Python
+- [skills-introduction-to-git](https://github.com/YohanaS-tech/skills-introduction-to-git) · Shell
+<!-- CITY_PROJECTS:END -->
 
-<!-- CONNECT:START -->
-<p align="center">
-  <a href="https://github.com/YohanaS-tech"><img src="./connect.svg?v=1" width="100%" alt="Yohana points from a garden, with a tabby cat alongside, towards cards for GitHub and LinkedIn."></a>
-</p>
-<p align="center">
-  <a href="https://github.com/YohanaS-tech"><b>GitHub</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/yohana-shiferaw"><b>LinkedIn</b></a>
-</p>
-<!-- CONNECT:END -->
+<!-- CITY_FEATURE:START -->
+### Featured project: Campaign Compass
 
-<!-- TEXT:START  a readable copy for small screens and screen readers -->
-<details>
-<summary><b>Read this profile as text</b></summary>
+An AI orchestration project that plans advertising budgets and verifies its decisions.
 
-**Yohana Seyoum Shiferaw**, Software Engineering Student and Aspiring Software Developer
-African Leadership University · Kigali, Rwanda
+<a href="https://github.com/YohanaS-tech/campaign-compass"><img src="future-city/campaign-demo.svg" width="100%" alt="Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes."></a>
+<!-- CITY_FEATURE:END -->
 
-I study software engineering because I like finding out how things work, then building something useful with what I learned. I'm building my foundations in Python and web development, and exploring where AI and creative technology could take me.
+## City control panel
 
-| Where I am | Technologies |
-| --- | --- |
-| In my projects, still growing | Python, JavaScript, Git, GitHub |
-| Learning now | Linux |
-| Exploring | Artificial Intelligence, Machine Learning |
+<p align="center"><img src="future-city/activity.svg" width="100%" alt="Real public project count, star count and latest public repository push date."></p>
 
-**Things I love:** nature and the outdoors, cats, learning new things, coding and technology, psychology and understanding people.
+### Contribution city
 
-</details>
-<!-- TEXT:END -->
+<p align="center"><img src="profile-3d-contrib/profile-garden.svg" width="100%" alt="GitHub contribution calendar visualized as a city; generated from activity data."></p>
+
+<sub>Contribution city generated by [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib). Decorative city lights are not statistics.</sub>
+
+## My skills & learning
+
+| Building with | Learning now | Exploring |
+| --- | --- | --- |
+| Python · JavaScript · Git · GitHub | Linux | AI · Machine Learning · Responsible Technology |
+
+I enjoy learning how things work and building useful projects. I’m open to learning and collaboration.
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/yohana-shiferaw) · [GitHub](https://github.com/YohanaS-tech)

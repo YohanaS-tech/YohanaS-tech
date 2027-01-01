@@ -1,11 +1,1 @@
-{
-  "type": "normal",
-  "fileName": "profile-garden.svg",
-  "backgroundColor": "#10251D",
-  "foregroundColor": "#F5F0E6",
-  "strongColor": "#E9C46A",
-  "weakColor": "#9CAF88",
-  "radarColor": "#69B7AD",
-  "growingAnimation": true,
-  "contribColors": ["#24463a", "#4f8573", "#69B7AD", "#9CAF88", "#E9C46A"]
-}
+{"type":"normal","fileName":"profile-garden.svg","backgroundColor":"#071828","foregroundColor":"#e1f3f8","strongColor":"#eec67e","weakColor":"#85c2d1","radarColor":"#4be8e9","growingAnimation":true,"contribColors":["#17394e","#285e76","#3a8a9f","#4be8e9","#eec67e"]}

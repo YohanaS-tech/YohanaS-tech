@@ -1,44 +1,43 @@
-name: Grow the profile garden
-
-# Rebuilds the 3D contribution city and refreshes the numbers in id-dashboard.svg.
+name: Refresh the Future City
 on:
   schedule:
-    - cron: "17 1 * * *" # every day at 01:17 UTC, 03:17 in Kigali
-  workflow_dispatch: # adds the "Run workflow" button
-
+    - cron: "17 0,2-23 * * *" # Hourly public project refresh
+    - cron: "17 1 * * *" # Daily contribution city and public project refresh
+  workflow_dispatch:
+  push:
+    branches: [main, future-city-redesign]
+    paths:
+      - "scripts/update_future_city.py"
+      - "future-city/portrait.png"
+      - ".github/workflows/profile-3d.yml"
+      - ".github/garden-city.json"
+      - "README.md"
 permissions:
-  contents: write # needed to commit the refreshed images
-
+  contents: write
 concurrency:
-  group: profile-garden
+  group: future-city-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
-  grow:
+  refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-
-      - name: Build the contribution city
-        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+      - name: Refresh public project city
+        run: python3 scripts/update_future_city.py
+      - name: Build the contribution city daily or manually
+        if: github.event_name != 'schedule' || github.event.schedule == '17 1 * * *'
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: .github/garden-city.json
-
-      - name: Refresh the dashboard numbers
-        continue-on-error: true # keeps the last real snapshot if GitHub is unreachable
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USER: ${{ github.repository_owner }}
-        run: python3 scripts/update_dashboard.py
-
-      - name: Save the changes
+      - name: Save only updated public assets
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile-3d-contrib id-dashboard.svg
+          git add README.md future-city/hero.svg future-city/projects.svg future-city/activity.svg future-city/campaign-demo.svg profile-3d-contrib
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh the profile garden"
+          git commit -m "Refresh the Future City"
           git push
