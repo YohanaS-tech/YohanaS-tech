@@ -37,12 +37,12 @@ An AI orchestration project that plans advertising budgets and verifies its deci
 
 ## My skills & learning
 
-| Building with | Learning now | Exploring |
-| --- | --- | --- |
-| Python · JavaScript · Git · GitHub | Linux | AI · Machine Learning · Responsible Technology |
+<p align="center"><img src="future-city/skills.svg" width="100%" alt="Building with Python, JavaScript, Git and GitHub. Learning Linux. Exploring AI, Machine Learning and Responsible Technology."></p>
 
 I enjoy learning how things work and building useful projects. I’m open to learning and collaboration.
 
 ## Connect
 
-[LinkedIn](https://www.linkedin.com/in/yohana-shiferaw) · [GitHub](https://github.com/YohanaS-tech)
+<p align="center"><a href="https://www.linkedin.com/in/yohana-shiferaw"><img src="future-city/linkedin.svg" width="100%" alt="Connect with me on LinkedIn."></a></p>
+
+<p align="center"><a href="https://www.linkedin.com/in/yohana-shiferaw">LinkedIn</a> · <a href="https://github.com/YohanaS-tech">GitHub</a></p>
