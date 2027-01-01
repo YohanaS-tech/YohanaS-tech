@@ -44,7 +44,7 @@ def safe_repos(repos):
         if r.get("private") is not False or r.get("visibility","public")!="public": continue
         if (r.get("owner") or {}).get("login","").lower()!=OWNER.lower(): continue
         name=r.get("name","")
-        if name.lower()==OWNER.lower() or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}",name): continue
+        if name.lower() in {OWNER.lower(),"skills-introduction-to-git"} or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}",name): continue
         if r.get("archived"): continue
         out.append({"name":name,"url":f"https://github.com/{OWNER}/{name}",
                     "language":str(r.get("language") or "Repository")[:26],
@@ -72,15 +72,14 @@ def backdrop(w,h,seed=3):
     out.append(f'<path d="M0 {floor} H{w}" stroke="#3b7d8e" stroke-width="2"/>')
     return "".join(out)
 def hero(portrait):
-    out=[svg_start(1000,355,"Hi, I’m Yohana","Software engineering student, Mastercard Foundation Scholar, exploring AI and responsible technology."),backdrop(1000,355)]
+    out=[svg_start(1000,355,"Hi, I’m Yohana","Software engineering student exploring AI and responsible technology."),backdrop(1000,355)]
     out+=['<rect x="27" y="26" width="590" height="303" rx="19" fill="#071828" fill-opacity=".94" stroke="#2e6074"/>',
           '<rect x="48" y="50" width="36" height="4" rx="2" fill="#59ece2"/>',
           txt(98,57,"PROJECT CITY / YOHANA SEYOUM",13,"#6ce7e3",700),
           txt(48,111,"Hi, I’m",39,"#b2d1df"),txt(45,174,"Yohana.",68,"#f0fbff",750),
           txt(50,211,"Software Engineering Student",24,"#cee6f0",600),
           txt(50,239,"African Leadership University · Kigali",17,"#a4bbcb"),
-          txt(50,267,"Mastercard Foundation Scholar",17,"#e9cd96",600),
-          txt(50,302,"Learning. Building. Exploring responsible AI.",17,"#73dfdd",500),
+          txt(50,272,"Learning. Building. Exploring responsible AI.",17,"#73dfdd",500),
           '<ellipse cx="802" cy="190" rx="158" ry="154" fill="url(#aura)"/>',
           '<ellipse cx="802" cy="178" rx="146" ry="150" fill="none" stroke="#4fe8e5" stroke-opacity=".30" class="orb"/>',
           f'<image x="638" y="28" width="326" height="307" preserveAspectRatio="xMidYMax meet" href="data:image/png;base64,{base64.b64encode(portrait).decode()}"/>',
@@ -97,7 +96,7 @@ def tower(x,y,r,i):
             xx=x+12+c*22; yy=y+13+rj*19
             out.append(f'<rect x="{xx}" y="{yy}" width="9" height="8" rx="1" fill="{col}" opacity=".48" class="win" style="animation-delay:-{(rj*7+c*3+i)%17*.31:.2f}s"/>')
     out.append(f'<rect x="{x+8}" y="{y+35}" width="{w-16}" height="62" rx="7" fill="#071928" stroke="{col}"/>')
-    for j,line in enumerate(lines(r["name"])):
+    for j,line in enumerate(lines("Campaign Compass" if r["name"].lower()=="campaign-compass" else r["name"])):
         out.append(txt(x+w/2,y+57+j*20,line,17,"#f0fbff",700,"middle"))
     out.append(f'<rect x="{x+8}" y="{y+120}" width="{w-16}" height="23" rx="5" fill="#091c2b" stroke="{col}" stroke-opacity=".45"/>')
     out.append(txt(x+w/2,y+136,("Fork · " if r["fork"] else "")+r["language"],13,col,600,"middle"))
@@ -106,7 +105,7 @@ def tower(x,y,r,i):
 def projects(repos):
     # All public non-archived repositories are listed, with up to 3 named towers per district.
     shown=repos[:12]; rows=max(1,math.ceil(len(shown)/3)); h=145+rows*231
-    title=f"{len(repos)} public projects"
+    title=f"{len(repos)} showcased public project"+("s" if len(repos)!=1 else "")
     out=[svg_start(1000,h,"Project City",title+". Named towers represent public repositories; moving lights are decorative."),backdrop(1000,h,7),
          txt(32,39,"PUBLIC PROJECT DISTRICT",24,"#dceefa",750),
          txt(33,64,title+" · names and updates from GitHub",15,"#8db8c9"),
@@ -125,11 +124,11 @@ def activity(repos):
     count=len(repos); stars=sum(r["stars"] for r in repos); last=max((r["pushed"] for r in repos),default="") or "—"
     out=[svg_start(1000,210,"Public repository activity","Public project count, stars and latest repository push date, based on public GitHub metadata."),
          txt(32,40,"CITY CONTROL PANEL",24,"#edf9ff",750)]
-    for i,(value,label,col) in enumerate([(str(count),"Public projects",PALETTE[0]),(str(stars),"Public project stars",PALETTE[1]),(last,"Latest public push",PALETTE[2])]):
+    for i,(value,label,col) in enumerate([(str(count),"Showcased public projects",PALETTE[0]),(str(stars),"Showcased project stars",PALETTE[1]),(last,"Latest showcased project push",PALETTE[2])]):
         x=30+i*321
         out.append(f'<rect x="{x}" y="61" width="298" height="104" rx="13" fill="#071827" stroke="{col}" stroke-opacity=".65"/>')
         out.append(txt(x+17,104,value,30,col,750)); out.append(txt(x+17,137,label,16,"#c0d8e4"))
-    out.append(txt(32,191,"Includes public, non-archived repositories only; excludes this profile.",14,"#86acbc"))
+    out.append(txt(32,191,"Public portfolio projects only; excludes this profile and Git training exercise.",14,"#86acbc"))
     out.append("</svg>")
     return "".join(out)
 def demo():
