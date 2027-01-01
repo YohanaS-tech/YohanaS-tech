@@ -4,7 +4,7 @@
 <!-- CITY_PROJECTS:START -->
 <!-- CITY_PROJECTS:END -->
 <!-- CITY_FEATURE:START -->
-<a href="https://github.com/YohanaS-tech/campaign-compass"><img src="future-city/campaign-demo.svg" width="100%" alt="Campaign Compass: an AI orchestration project. Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes."></a><br>
+<a href="https://github.com/YohanaS-tech/campaign-compass"><img src="future-city/campaign-demo.svg" width="100%" alt="Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes."></a><br>
 <!-- CITY_FEATURE:END -->
 <img src="future-city/city-pass.svg" width="100%" alt="Future City portfolio pass with my portrait, public repository count, total contributions, active days, joined date and real GitHub activity calendar."><br>
 <img src="future-city/contribution-orbit.svg" width="100%" alt="Real GitHub contribution calendar for the past year with decorative animated spaceship and light pulses."><br>
