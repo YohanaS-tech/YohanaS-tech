@@ -160,18 +160,18 @@ def readme_links(repos):
     links=[]
     for r in other_projects(repos):
         links.append(f'<a href="{esc(r["url"])}"><img src="future-city/cards/{card_name(r)}" width="320" alt="{esc(r["name"])} · {esc(r["language"])}"></a>')
-    return '<p align="center">\n'+"\n".join(links)+'\n</p>' if links else ""
+    return "\n".join(links)+"<br>\n" if links else ""
 def build(raw,root=ROOT):
     repos=safe_repos(raw); city=root/"future-city"
     src=(root/"README.md").read_text(encoding="utf-8")
     if src.count(START)!=1 or src.count(END)!=1: raise ValueError("Missing README city markers")
     a,b=src.split(START);_,c=b.split(END)
-    profile=a+START+"\n"+readme_links(repos)+"\n"+END+c
+    profile=a+START+"\n"+readme_links(repos)+END+c
     if profile.count(FSTART)!=1 or profile.count(FEND)!=1: raise ValueError("Missing featured project markers")
     head,rest=profile.split(FSTART); _,tail=rest.split(FEND)
-    feature=""
+    feature="\n"
     if any(r["name"].lower()=="campaign-compass" for r in repos):
-        feature="\n<a href=\"https://github.com/YohanaS-tech/campaign-compass\"><img src=\"future-city/campaign-demo.svg\" width=\"100%\" alt=\"Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes.\"></a>\n"
+        feature="\n<a href=\"https://github.com/YohanaS-tech/campaign-compass\"><img src=\"future-city/campaign-demo.svg\" width=\"100%\" alt=\"Fictional example: $300 budget, 8% return limit, reject A, fund B with $180 and C with $120, evaluator passes.\"></a><br>\n"
     profile=head+FSTART+feature+FEND+tail
     outputs={city/"hero.svg":hero((city/"portrait.png").read_bytes()),city/"projects.svg":projects(repos),city/"activity.svg":activity(repos),city/"campaign-demo.svg":demo(),root/"README.md":profile}
     cards=city/"cards"
